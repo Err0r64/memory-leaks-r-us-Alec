@@ -89,15 +89,15 @@ void displayAll(NodeTest2 *n) {
 
 void test2() {
   auto *head = new NodeTest2(100);
-  // NodeTest2 *tail = head;
-  // for (int i = 1; i <= 5; ++i) {
-  //   tail = addAfter(tail, new NodeTest2(i * i * i));
-  // }
-  // displayAll(head);
-  // addBefore(head, 7, 8);
-  // addBefore(head, 13, 125);
-  // addBefore(head, 15, 9);
-  // addBefore(head, 17, 11);
+  NodeTest2 *tail = head;
+  for (int i = 1; i <= 5; ++i) {
+    tail = addAfter(tail, new NodeTest2(i * i * i));
+  }
+  displayAll(head);
+  addBefore(head, 7, 8);
+  addBefore(head, 13, 125);
+  addBefore(head, 15, 9);
+  addBefore(head, 17, 11);
 
   // addBefore(head, 19, 100);
   // displayAll(head);
