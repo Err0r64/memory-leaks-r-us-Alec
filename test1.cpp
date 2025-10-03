@@ -44,4 +44,11 @@ void test1() {
     auto *tmp = new NodeTest1(i * i);
     n4arr[i] = tmp;
   }
+
+  delete n2ptr;
+  delete[] n3arr;
+  for (int i = 6; i < 10; ++i) {
+    delete n4arr[i];
+  }
+  delete[] n4arr;
 }
