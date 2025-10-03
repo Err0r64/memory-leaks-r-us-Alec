@@ -39,7 +39,7 @@ NodeTest2 *find(NodeTest2 *start, int value) {
   NodeTest2 *curr = start;
   while (curr != nullptr && curr->value != value)
     curr = curr->next;
-  return curr;
+  return curr; // Returns null if not found
 }
 
 // insert B after A, return B
@@ -69,11 +69,20 @@ NodeTest2 *addBefore(NodeTest2 *start, int valA, int valB) {
 
 NodeTest2 *remove(NodeTest2 *start, NodeTest2 *n) {
   assert(start != nullptr);
+  // if n is null, it means it was not found in the first place.
+  if (n == nullptr)
+    return start;
+
   NodeTest2 *curr = start;
   while (curr != nullptr && curr->next != n)
     curr = curr->next;
-  if (curr != nullptr)
+
+  if (curr != nullptr) {
+    NodeTest2* nodeToDelete = curr->next;
     curr->next = n->next;
+    delete nodeToDelete;
+  }
+
   return start;
 }
 
@@ -103,12 +112,13 @@ void test2() {
   addBefore(head, 17, 11);
 
   head = addBefore(head, 19, 100);
-  // displayAll(head);
-  // remove(head, find(head, 8));
-  // remove(head, find(head, 77));
-  // remove(head, find(head, 100));
-  // remove(head, find(head, 19));
-  // displayAll(head);
+  displayAll(head);
+  remove(head, find(head, 8));
+  remove(head, find(head, 77));
+  remove(head, find(head, 100));
+  remove(head, find(head, 19));
+  displayAll(head);
+
   NodeTest2 *curr = head;
   while (curr != nullptr) {
     NodeTest2 *todelete = curr;
