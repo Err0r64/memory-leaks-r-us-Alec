@@ -22,9 +22,9 @@ public:
   ~NodeTest2() {
     cout << "Deleting: " << *this;
     --nodeCount;
-    NodeTest2* curr = next;
+    NodeTest2 *curr = next;
     while (curr != nullptr) {
-      NodeTest2* nextNode = curr->next;
+      NodeTest2 *nextNode = curr->next;
       delete curr;
       curr = nextNode;
     }
@@ -57,6 +57,9 @@ NodeTest2 *addBefore(NodeTest2 *start, int valA, int valB) {
   NodeTest2 *nodeB = find(start, valB);
   auto *nodeA = new NodeTest2(valA);
   nodeA->next = nodeB;
+  if (start == nodeB) {
+    return nodeA;
+  }
   NodeTest2 *curr = start;
   while (curr->next != nodeB)
     curr = curr->next;
@@ -99,12 +102,17 @@ void test2() {
   addBefore(head, 15, 9);
   addBefore(head, 17, 11);
 
-  addBefore(head, 19, 100);
+  head = addBefore(head, 19, 100);
   // displayAll(head);
   // remove(head, find(head, 8));
   // remove(head, find(head, 77));
   // remove(head, find(head, 100));
   // remove(head, find(head, 19));
   // displayAll(head);
-  delete head;
+  NodeTest2 *curr = head;
+  while (curr != nullptr) {
+    NodeTest2 *todelete = curr;
+    curr = curr->next;
+    delete todelete;
+  }
 }
