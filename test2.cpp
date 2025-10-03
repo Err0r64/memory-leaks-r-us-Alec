@@ -99,7 +99,7 @@ void test2() {
   addBefore(head, 15, 9);
   addBefore(head, 17, 11);
 
-  // addBefore(head, 19, 100);
+  addBefore(head, 19, 100);
   // displayAll(head);
   // remove(head, find(head, 8));
   // remove(head, find(head, 77));
